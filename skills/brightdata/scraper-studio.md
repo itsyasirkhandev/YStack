@@ -27,24 +27,26 @@ sites, blogs, and changelogs feeding a RAG pipeline.
 ## Build, run, heal, approve
 
 ```bash
-# 1. Build (5-25 min; confirm approval with user first). Returns a Collector ID (c_*).
+# 1. Build (5-25 min; confirm approval with user first). Description max 500 chars. Returns a Collector ID (c_*).
 bdata scraper create "<url>" "<what to extract, and which of the 5 shapes>"
 
-# 2. Run.
+# 2. Run (async default, batch via --urls / --input-file, or --sync for <50s single URL).
 bdata scraper run <collector_id> "<url>" --pretty
-bdata scraper run <collector_id> "<url>" -o out/data.json
+bdata scraper run <collector_id> "<url>" --sync
+bdata scraper run <collector_id> --urls "<url1>,<url2>" -o out/data.json
+bdata scraper run <collector_id> --input-file urls.txt -o out/data.json
 
 # 3. Site changed or fields added? Heal in place (keeps the same Collector ID). Under 1,000 chars.
 bdata scraper heal <collector_id> "<what broke>" --url "<url>"
 
 # 4. Review the approval envelope, then commit or reject.
-bdata scraper approve <collector_id> --url "<url>"
+bdata scraper approve <collector_id> --url "<url>" --auto-save
 bdata scraper approve <collector_id> --reject
 ```
 
 Heal also extends a working scraper with additional fields. It stops at an approval gate by
-default (`--auto-approve` for unattended runs). Use `--max-retries <n>` (default 4) for HTTP
-429 handling.
+default (`--auto-approve` for unattended runs, optionally with `--auto-save` to save the
+healed template automatically). Use `--max-retries <n>` (default 4) for HTTP 429 handling.
 
 ## Pin the Collector ID
 

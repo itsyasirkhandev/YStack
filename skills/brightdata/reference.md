@@ -4,33 +4,50 @@
 
 | Command | Purpose |
 |---------|---------|
-| `login` / `logout` | OAuth (`-k` key, `-d` device flow for SSH), clear credentials |
+| `login` / `logout` | OAuth (`-k` key, `-d` device flow for SSH, `-g` GitHub CLI, `-c` customer ID), clear credentials |
 | `scraper create/run/heal/approve` | Scraper Studio lifecycle |
-| `scrape <url>` | Web Unlocker — one page as clean markdown |
+| `scrape <url>` | Web Unlocker — one page (`-f markdown\|html\|screenshot\|json`) |
 | `search <query>` | SERP API — Google/Bing/Yandex as structured JSON |
 | `discover <query>` | AI intent search: fans out to multiple queries, reranks |
-| `pipelines <type> <url>` | Pre-built structured extractors |
+| `pipelines search\|info\|run\|status\|results\|refresh` | Pre-built Web Scraper API catalog (1,200+ scrapers) |
 | `browser` | Remote browser sessions |
 | `budget` / `zones` | Balance, per-zone spend, zone management |
 | `config get\|set` / `init` | CLI config, setup wizard |
 | `skill list\|add` | Install Bright Data agent skills |
 | `add mcp --agent <a>` | Wire the MCP server into a coding agent |
-| `status <job-id>` | Check an async snapshot job |
 
 Global flags: `-k, --api-key <key>`, `--timing`, `-v, --version`.
 Output flags on most commands: `-o <path>`, `--json`, `--pretty`.
 
 ## Command flags that matter
 
+`scrape` — `-f, --format markdown|html|screenshot|json` (default `markdown`),
+`--country <code>`, `--zone <name>`, `--mobile`, `--async`.
+
 `search` — `--engine google|bing|yandex`, `--country <code>`, `--language <code>`,
 `--page <n>` (0-indexed), `--type web|news|images|shopping`, `--device desktop|mobile`.
 
-`scraper heal` — `--url <url>` (verification target), `--auto-approve`,
-`--timeout <seconds>` (default 600), `--max-retries <n>` (default 4), `--no-retry`.
+`scraper create` — `<description>` max 500 chars; `--name <name>`,
+`--deliver-webhook <url>`, `--timeout <seconds>` (default 600), `--max-retries <n>`
+(default 4), `--no-retry`.
 
-`scraper approve` — `--reject`, `--url <url>`, `--timeout <seconds>`.
+`scraper run` — `--urls <list>` (comma-separated batch via `/dca/trigger`),
+`--input-file <path>` (newline URLs or JSON array), `--sync` + `--sync-timeout <25-50>`
+(single-URL `/dca/crawl`), `--timeout <seconds>` (default 600; batch 3600), `--name`,
+`--version`.
 
-`pipelines` — `--format json|csv|ndjson|jsonl`, `--timeout <seconds>`.
+`scraper heal` — `<prompt>` max 1,000 chars; `--url <url>` (verification target),
+`--auto-approve`, `--auto-save` (with `--auto-approve`), `--timeout <seconds>` (default 600),
+`--max-retries <n>` (default 4), `--no-retry`.
+
+`scraper approve` — `--reject`, `--auto-save`, `--url <url>`, `--timeout <seconds>`.
+
+`pipelines run` — `--input <json|@file>`, `--limit-per-input <n>` (`discover_by_*` only,
+1–1000, default 10; every record is billed), `--async`, `--format json|csv|ndjson|jsonl`,
+`--timeout <seconds>` (default 600).
+
+`pipelines status` / `results` — `status <snapshot_id> [--wait] [--timeout <seconds>]`;
+`results <snapshot_id> [--format json|csv|ndjson|jsonl]`.
 
 ## SERP JSON shape
 
@@ -49,28 +66,33 @@ Useful for SEO work: `site:domain.com <brand>` queries reveal directory listing 
 **verify hits by scraping the page** — `site:` matches produce false positives on
 similarly-named entities.
 
-## Pre-built pipeline types
+## Pre-built pipelines (CLI 0.4.0+)
 
-`bdata pipelines list` is authoritative. As of writing, 43 types:
+Hardcoded pipeline types and `bdata pipelines list` were removed in CLI `0.4.0`. Discover
+and run any of the 1,200+ Web Scraper API scrapers by `dataset_id` and `method`:
 
+```bash
+# 1. Find a scraper by site or data type
+bdata pipelines search "amazon reviews"
+
+# 2. Inspect available methods, input fields, and sample input
+bdata pipelines info <dataset_id> [method]
+
+# 3. Run on URLs, field flags, or JSON input
+bdata pipelines run <dataset_id> collect_by_url "<url>" --pretty
+bdata pipelines run <dataset_id> discover_by_keyword --keyword "laptop" --limit-per-input 5
+
+# 4. Or run asynchronously and fetch results later
+bdata pipelines run <dataset_id> collect_by_url "<url>" --async
+bdata pipelines status <snapshot_id> --wait
+bdata pipelines results <snapshot_id> --pretty
+
+# Force-reload the local scraper catalog (normally refreshed daily)
+bdata pipelines refresh
 ```
-amazon_product, amazon_product_reviews, amazon_product_search, apple_app_store,
-bestbuy_products, booking_hotel_listings, crunchbase_company, ebay_product,
-etsy_products, facebook_company_reviews, facebook_events,
-facebook_marketplace_listings, facebook_posts, github_repository_file,
-google_maps_reviews, google_play_store, google_shopping, homedepot_products,
-instagram_comments, instagram_posts, instagram_profiles, instagram_reels,
-linkedin_company_profile, linkedin_job_listings, linkedin_people_search,
-linkedin_person_profile, linkedin_posts, reddit_posts, reuter_news,
-tiktok_comments, tiktok_posts, tiktok_profiles, tiktok_shop, walmart_product,
-walmart_seller, x_posts, yahoo_finance_business, youtube_comments,
-youtube_profiles, youtube_videos, zara_products, zillow_properties_listing,
-zoominfo_company_profile
-```
 
-These return deep records. `youtube_videos` on one URL returns 45 fields including the full
-transcript as plain text and as `formatted_transcript` with per-line start/end/duration in ms,
-plus engagement counts, tags, category, and recommended videos.
+These return deep structured records (for example, YouTube video scrapers return full
+transcripts, per-line timestamps, engagement counts, tags, and related videos).
 
 ## Trigger API
 
