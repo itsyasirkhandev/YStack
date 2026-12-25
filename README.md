@@ -1,6 +1,6 @@
 # YStack
 
-YStack stores 26 reusable coding agent skills under `skills/`. Each skill sits in its own directory with a `SKILL.md` file and any scripts, guides, or reference files that the skill uses at runtime.
+YStack stores 27 reusable coding agent skills under `skills/`. Each skill sits in its own directory with a `SKILL.md` file and any scripts, guides, or reference files that the skill uses at runtime.
 
 You can use these skills with Google Antigravity, Claude Code, Codex, Cursor, and other coding agents that read the `SKILL.md` format.
 
@@ -34,7 +34,7 @@ After you install or update skills, start a new agent session so Antigravity loa
 
 The repository uses two invocation settings:
 
-- 21 skills allow automatic model invocation. Your coding agent loads them when a task matches their description. `typescript-best-practices` also includes `paths: ["**/*.ts", "**/*.tsx"]` for agents that support path scoping.
+- 22 skills allow automatic model invocation. Your coding agent loads them when a task matches their description. `typescript-best-practices` also includes `paths: ["**/*.ts", "**/*.tsx"]` for agents that support path scoping.
 - 5 skills from `backnotprop/pstack` (`architect`, `blast-radius`, `correct`, `create-verification-skill`, and `maintain-verification-skill`) set `disable-model-invocation: true` in `SKILL.md` and `allow_implicit_invocation: false` in `agents/openai.yaml`. Invoke those skills explicitly by name, such as `/architect` or `/correct`.
 
 ## Included skills
@@ -65,6 +65,7 @@ The repository uses two invocation settings:
 | [council](skills/council/SKILL.md) | Auto | Runs three read-only model delegates from different providers in parallel to audit and score changes when you say "council". |
 | [full-send](skills/full-send/SKILL.md) | Auto | Completes a task end to end and merges the pull request after checks pass when you say "full send". |
 | [full-stop](skills/full-stop/SKILL.md) | Auto | Completes a task end to end until the pull request is ready to merge, without merging it, when you say "full stop". |
+| [writing-for-subagents](skills/writing-for-subagents/SKILL.md) | Auto | Guides drafting, splitting, and pruning subagent dispatch briefs, with cold-start handoffs, write isolation, and return contracts in `DISPATCH-MECHANICS.md`. |
 
 ### Engineering, verification, and documentation
 
@@ -87,6 +88,7 @@ YStack adapts selected skills from `backnotprop/pstack` for standalone use:
 - `typescript-best-practices` states the type safety and boundary validation rules inline instead of pointing to uninstalled principle skills.
 - `architect` and `blast-radius` replace references to uninstalled skills with direct instructions and optional multi-model review via `council`.
 - `typescript-best-practices`, `tdd`, `technical-writing`, and `unslop` remove `disable-model-invocation: true` and set `allow_implicit_invocation: true` so agents can load them automatically.
+- `writing-for-subagents` combines the core agent-writing levers from `mattpocock/skills` and `itsyasirkhandev/skills` with a disclosed `DISPATCH-MECHANICS.md` guide for cold-start handoffs, write ownership, return contracts, and dispatch splitting.
 
 ## Upstream sources
 
@@ -97,6 +99,7 @@ YStack adapts selected skills from `backnotprop/pstack` for standalone use:
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `babysit-pr`, `catch-up`, `council`, `file-pr`, `full-send`, `full-stop`, `leaving-pr-comments`, `modernize` |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack) | `architect`, `blast-radius`, `correct`, `create-verification-skill`, `maintain-verification-skill`, `tdd`, `technical-writing`, `typescript-best-practices`, `unslop` |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) and [itsyasirkhandev/skills](https://github.com/itsyasirkhandev/skills) | `writing-for-subagents` |
 
 ## Verify counts
 
