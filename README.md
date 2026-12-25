@@ -66,7 +66,7 @@ The repository uses two invocation settings:
 | [full-send](skills/full-send/SKILL.md) | Auto | Completes a task end to end and merges the pull request after checks pass when you say "full send". |
 | [full-stop](skills/full-stop/SKILL.md) | Auto | Completes a task end to end until the pull request is ready to merge, without merging it, when you say "full stop". |
 | [writing-for-subagents](skills/writing-for-subagents/SKILL.md) | Auto | Guides drafting, splitting, and pruning subagent dispatch briefs, with cold-start handoffs, write isolation, and return contracts in `DISPATCH-MECHANICS.md`. |
-| [brightdata-scraper-studio](skills/brightdata-scraper-studio/SKILL.md) | Auto | Routes Bright Data MCP and CLI calls to free-tier web search, page fetching, pre-built extractors, and browser tools, guards paid tools behind approval, and documents Scraper Studio workflows in `reference.md`. |
+| [brightdata](skills/brightdata/SKILL.md) | Auto | Routes Bright Data MCP and CLI calls to free-tier web search, page fetching, pre-built extractors, and browser tools, guards paid tools behind approval, and discloses custom scraper workflows in `scraper-studio.md` and `reference.md`. |
 
 ### Engineering, verification, and documentation
 
@@ -90,7 +90,7 @@ YStack adapts selected skills from `backnotprop/pstack` for standalone use:
 - `architect` and `blast-radius` replace references to uninstalled skills with direct instructions and optional multi-model review via `council`.
 - `typescript-best-practices`, `tdd`, `technical-writing`, and `unslop` remove `disable-model-invocation: true` and set `allow_implicit_invocation: true` so agents can load them automatically.
 - `writing-for-subagents` combines the core agent-writing levers from `mattpocock/skills` and `itsyasirkhandev/skills` with a disclosed `DISPATCH-MECHANICS.md` guide for cold-start handoffs, write ownership, return contracts, and dispatch splitting.
-- `brightdata-scraper-studio` adds free-plan routing for the hosted Bright Data MCP and global `bdata` CLI, guards paid dataset and Scraper Studio build calls behind user approval, and uses `bdata zones --json` for auth checks instead of `bdata budget`.
+- `brightdata` (renamed from `brightdata-scraper-studio`) focuses `SKILL.md` on free-plan MCP and `bdata` CLI routing, guards paid dataset and custom scraper calls behind user approval, uses `bdata zones --json` for auth checks, and moves Scraper Studio instructions into `scraper-studio.md`.
 
 ## Upstream sources
 
@@ -102,7 +102,7 @@ YStack adapts selected skills from `backnotprop/pstack` for standalone use:
 | [backnotprop/pstack](https://github.com/backnotprop/pstack) | `architect`, `blast-radius`, `correct`, `create-verification-skill`, `maintain-verification-skill`, `tdd`, `technical-writing`, `typescript-best-practices`, `unslop` |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) and [itsyasirkhandev/skills](https://github.com/itsyasirkhandev/skills) | `writing-for-subagents` |
-| [IncomeStreamSurfer/brightdata-scraper-studio-skill](https://github.com/IncomeStreamSurfer/brightdata-scraper-studio-skill) | `brightdata-scraper-studio` |
+| [IncomeStreamSurfer/brightdata-scraper-studio-skill](https://github.com/IncomeStreamSurfer/brightdata-scraper-studio-skill) | `brightdata` |
 
 ## Verify counts
 
