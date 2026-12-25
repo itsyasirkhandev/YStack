@@ -34,8 +34,8 @@ After you install or update skills, start a new agent session so Antigravity loa
 
 The repository uses two invocation settings:
 
-- 17 skills allow automatic model invocation. Your coding agent loads them when a task matches their description.
-- 9 skills from `backnotprop/pstack` set `disable-model-invocation: true` in `SKILL.md` and `allow_implicit_invocation: false` in `agents/openai.yaml`. Invoke those skills explicitly by name, such as `/architect` or `/tdd`. `typescript-best-practices` also includes `paths: ["**/*.ts", "**/*.tsx"]` for agents that support path scoping.
+- 21 skills allow automatic model invocation. Your coding agent loads them when a task matches their description. `typescript-best-practices` also includes `paths: ["**/*.ts", "**/*.tsx"]` for agents that support path scoping.
+- 5 skills from `backnotprop/pstack` (`architect`, `blast-radius`, `correct`, `create-verification-skill`, and `maintain-verification-skill`) set `disable-model-invocation: true` in `SKILL.md` and `allow_implicit_invocation: false` in `agents/openai.yaml`. Invoke those skills explicitly by name, such as `/architect` or `/correct`.
 
 ## Included skills
 
@@ -70,22 +70,23 @@ The repository uses two invocation settings:
 
 | Skill | Invocation | What it does |
 | :--- | :--- | :--- |
-| [typescript-best-practices](skills/typescript-best-practices/SKILL.md) | Manual | Enforces TypeScript type safety in `.ts` and `.tsx` files with discriminated unions, branded types, `unknown`, `satisfies`, and boundary validation, with examples in `references/patterns.md`. |
-| [tdd](skills/tdd/SKILL.md) | Manual | Writes a focused regression test that fails before a bug fix and passes after it when a cheap local test path exists. |
+| [typescript-best-practices](skills/typescript-best-practices/SKILL.md) | Auto | Enforces TypeScript type safety in `.ts` and `.tsx` files with discriminated unions, branded types, `unknown`, `satisfies`, and boundary validation, with examples in `references/patterns.md`. |
+| [tdd](skills/tdd/SKILL.md) | Auto | Writes a focused regression test that fails before a bug fix and passes after it when a cheap local test path exists. |
 | [architect](skills/architect/SKILL.md) | Manual | Traces affected systems and compares two designs for types, signatures, and module boundaries before writing code. |
 | [blast-radius](skills/blast-radius/SKILL.md) | Manual | Finds downstream breakage outside a diff and proves the main safety claim by running real code. |
 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | Manual | Inspects a codebase and writes a project-local `verify-<app>` skill that launches the app, drives user flows, and saves evidence. |
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Manual | Audits an existing verification skill against source code and live runs, and opens at most one pull request for proven fixes. |
 | [correct](skills/correct/SKILL.md) | Manual | Groups repeated agent mistakes in a repository and prevents them with architecture, types, lints, or tests before adding prose rules. |
-| [unslop](skills/unslop/SKILL.md) | Manual | Scans prose against numbered rules to remove common AI writing tells. |
-| [technical-writing](skills/technical-writing/SKILL.md) | Manual | Applies Diátaxis modes, Google developer style, STE sentence rules, and Global English syntax to technical documentation. |
+| [unslop](skills/unslop/SKILL.md) | Auto | Scans prose against numbered rules to remove common AI writing tells. |
+| [technical-writing](skills/technical-writing/SKILL.md) | Auto | Applies Diátaxis modes, Google developer style, STE sentence rules, and Global English syntax to technical documentation. |
 
 ## Local adaptations
 
-YStack edits three skills from `backnotprop/pstack` so every skill works without uninstalled dependencies:
+YStack adapts selected skills from `backnotprop/pstack` for standalone use:
 
 - `typescript-best-practices` states the type safety and boundary validation rules inline instead of pointing to uninstalled principle skills.
 - `architect` and `blast-radius` replace references to uninstalled skills with direct instructions and optional multi-model review via `council`.
+- `typescript-best-practices`, `tdd`, `technical-writing`, and `unslop` remove `disable-model-invocation: true` and set `allow_implicit_invocation: true` so agents can load them automatically.
 
 ## Upstream sources
 
