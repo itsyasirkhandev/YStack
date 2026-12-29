@@ -28,9 +28,8 @@ merge it.
    (not a draft) with a short problem/fix summary, a Verification note
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
    screenshots when they help and you have a way to upload them.
-4. **Babysit to ready:** Once the PR is filed, use `babysit-pr`
-   (`watch_pull_request` in T3 Code) to monitor CI and review bots. Prove any
-   fixes before pushing.
+4. **Babysit to ready:** Once the PR is filed, use `babysit-pr` to monitor CI
+   and review bots. Prove any fixes before pushing.
 5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
    with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
    required checks are green, and review bots/human requests are resolved. Stop
