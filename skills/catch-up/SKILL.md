@@ -9,9 +9,9 @@ Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
 A "catch up" request authorizes closing this thread's own PRs/issues, posting
-the teammate handoff comment, rebasing with `--force-with-lease`, and cleaning up
-task-started resources on Drop. Never merge or close a teammate's
-PR. Use `leaving-pr-comments` for every GitHub comment.
+the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
+task-started resources, and (in T3 Code) settling on Drop. Never merge or close
+a teammate's PR. Use `leaving-pr-comments` for every GitHub comment.
 
 ## 1. Check if the work is still needed
 
@@ -28,7 +28,7 @@ branch:
 Choose **DROP** only when the evidence is clear. Choose **CONTINUE** when the
 work is still needed or when dropping is a borderline call.
 
-## 2A. DROP — close, notify, clean up
+## 2A. DROP — close, notify, clean up (and settle in T3 Code)
 
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
    with a one-line reason. If closing in favor of a teammate's *open* PR, leave
@@ -41,9 +41,13 @@ work is still needed or when dropping is a borderline call.
    recorded handle (task ID, PID after checking its command line, DB/branch
    name) — never by port, process name, or pattern. Leave shared data,
    unhandled items, and user-owned dirty worktree files untouched and note
-   them. Stop any PR watcher (`babysit-pr`'s `pr-wait`) this task started.
-4. **Receipt:** If every close and comment succeeded, post a brief receipt. On
-   any failure, report the blocker.
+   them. In T3 Code, call `unwatch_pull_request` if watching; outside T3 Code
+   (Antigravity and other agents), stop any `babysit-pr` `pr-wait` watcher this
+   task started.
+4. **Settle / Receipt:** If every close and comment succeeded, in T3 Code call
+   `t3_thread_organize` with `settle` as your last tool call, then post a brief
+   receipt. Outside T3 Code, simply post the brief receipt. On any failure,
+   report the blocker (and in T3 Code, leave the thread unsettled).
 
 ## 2B. CONTINUE — modernize and ELI5
 
@@ -59,7 +63,7 @@ work is still needed or when dropping is a borderline call.
      `--force-with-lease` against the pre-rebase head SHA.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
-2. **ELI5:** Summarize in plain English so the
+2. **ELI5:** In T3 Code, leave the thread unsettled. Summarize in plain English so the
    user can scan it in 15 seconds (no commit logs or diff play-by-play):
    - **What this is:** one sentence on the problem and why it still matters.
    - **Where it's at:** PR/issue link, what's built, rebase/rework status, and

@@ -58,7 +58,7 @@ The repository uses two invocation settings:
 | Skill | Invocation | What it does |
 | :--- | :--- | :--- |
 | [file-pr](skills/file-pr/SKILL.md) | Auto | Reviews the local diff against the base branch, checks for an existing pull request, and opens a concise pull request. |
-| [babysit-pr](skills/babysit-pr/SKILL.md) | Auto | Monitors an open pull request through CI checks and review comments with the bundled `scripts/pr-wait` watcher. |
+| [babysit-pr](skills/babysit-pr/SKILL.md) | Auto | Monitors an open pull request through CI checks and review comments (`watch_pull_request` in T3 Code, or the bundled `scripts/pr-wait` watcher in Antigravity and other agents). |
 | [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | Auto | Prefixes agent-authored GitHub comments with a note callout that names the model and the account owner. |
 | [modernize](skills/modernize/SKILL.md) | Auto | Rebases an older pull request and checks whether the original change still belongs on the current base branch. |
 | [catch-up](skills/catch-up/SKILL.md) | Auto | Summarizes an older thread and helps close, rebase, or hand off stale work when you say "catch up" or "catch me up". |
